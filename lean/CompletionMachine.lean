@@ -43,3 +43,13 @@ import CompletionMachine.AppellMordell
 import CompletionMachine.FalseTheta
 import CompletionMachine.LambertFace
 import CompletionMachine.WallFactorization
+import CompletionMachine.Augmentation
+import CompletionMachine.PeriodProfile
+import CompletionMachine.PeriodRecency
+import CompletionMachine.BinomialTail
+import CompletionMachine.ProfileMoment
+import CompletionMachine.RayExpansion
+import CompletionMachine.CompactApproximation
+import CompletionMachine.MomentDensity
+import CompletionMachine.DefectDensity
+import CompletionMachine.FiniteJets

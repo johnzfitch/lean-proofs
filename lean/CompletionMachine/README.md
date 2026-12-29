@@ -30,6 +30,54 @@ For Section 16 the library uses [`EichlerKernel`](../EichlerKernel/README.md) (t
 an interval), and [`GroundState`](../GroundState/README.md) (weighted averages). `CORRESPONDENCE.md` prints the Lean
 statements next to the paper's statements.
 
+## Further deductions
+
+These three results were developed and formalized with ChatGPT and Codex as follow-ups to the paper.
+They use an odd Dirichlet character modulo a positive integer $f$. Primitivity is unnecessary.
+Write $N=4f^2$, $P=P_χ$ and $D_g=P|g-P$.
+
+1. **Augmentation on $Γ_1(N)$.** [Augmentation.lean](Augmentation.lean) uses distinct translates
+   as a basis (`gammaOneCoordinates`). Apply `augmentation_nonsplit` to `gammaOne_independent χ hodd`
+   and `gammaOne_infinite χ hodd`. Summing coefficients gives an equivariant surjection onto $ℂ$
+   with kernel the algebraic defect span $M$. There is no invariant lift of one.
+   `halfProj_notMem_gammaOne_defects` gives $P ∉ M$, and `halfProj_gammaOne_obstruction` gives
+   $[D] ≠ 0$ in the repository's $H^1(Γ_1(N),M)$.
+2. **Compact-open density.** For $g=\left(\begin{smallmatrix}1&0\\-N&1\end{smallmatrix}\right)$
+   and translation $T$, `halfProj_tail_density` in [DefectDensity.lean](DefectDensity.lean)
+   approximates any function holomorphic on the upper half-plane uniformly on any compact subset
+   by a finite linear combination of $D_{gT^{-n}}$ with $n ≥ m$, for any $m$.
+   [ProfileMoment.lean](ProfileMoment.lean) rules out a vanishing first moment, so the argument
+   also covers a vanishing zeroth moment. [FiniteJets.lean](FiniteJets.lean) proves
+   `halfProj_match_jets`. A single such combination matches a given holomorphic target exactly
+   at any finite list of points and derivative orders. The combination can depend on the list.
+3. **Period and recency.** For $g ∈ Γ_0(N)$ with $c ≠ 0$, take $r=-d/c$.
+   [PeriodProfile.lean](PeriodProfile.lean) defines $F_r(t)=Θ_χ(r+it)$ and the period
+   $E_r(y)=C I_g(r-iy)$. In [PeriodRecency.lean](PeriodRecency.lean), `belowPeriod_deriv`
+   identifies $-2\sqrt{2y} E_r'(y)$ with the normalized kernel integral at every $y>0$.
+   `normOp_profile` identifies the same function almost everywhere with the bounded operator
+   of Theorem 16.8 at $k=3/2$ applied to $F_r$ in Petersson $L^2$.
+
+From the `lean/` directory, build the library and inspect the axioms of the main declarations.
+
+```sh
+lake build CompletionMachine
+lake env lean --stdin <<'LEAN'
+import CompletionMachine
+open CompletionMachine
+#print axioms augmentation_exact
+#print axioms orbit_fixed_zero
+#print axioms augmentation_nonsplit
+#print axioms gammaOneCoordinates
+#print axioms halfProj_notMem_gammaOne_defects
+#print axioms halfProj_gammaOne_obstruction
+#print axioms halfProj_tail_density
+#print axioms halfProj_defect_density
+#print axioms halfProj_match_jets
+#print axioms belowPeriod_deriv
+#print axioms normOp_profile
+LEAN
+```
+
 ## Statements
 
 The numbers are those of the PDF.
