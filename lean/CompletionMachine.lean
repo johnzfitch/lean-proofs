@@ -53,3 +53,6 @@ import CompletionMachine.CompactApproximation
 import CompletionMachine.MomentDensity
 import CompletionMachine.DefectDensity
 import CompletionMachine.FiniteJets
+import CompletionMachine.CharacterModulus
+import CompletionMachine.ThetaUniqueness
+import CompletionMachine.MinimalThetaLevel

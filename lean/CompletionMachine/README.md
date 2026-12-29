@@ -57,6 +57,71 @@ Write $N=4f^2$, $P=P_χ$ and $D_g=P|g-P$.
    `normOp_profile` identifies the same function almost everywhere with the bounded operator
    of Theorem 16.8 at $k=3/2$ applied to $F_r$ in Petersson $L^2$.
 
+## Exact level of the unary theta series
+
+Let $\chi$ be odd modulo $f>0$, with conductor $c$. Put
+
+$$
+q=\operatorname{lcm}\left(c,\prod_{p\mid f}p\right),
+\qquad \Theta_\chi(z)=\sum_{n\in\mathbb Z} n\chi(n)e^{2\pi i n^2z}.
+$$
+
+The **least level is $4q^2$**. In fact, the admissible levels are exactly its
+positive multiples, even when the Dirichlet character in the transformation
+law is allowed to vary. This concerns the weight $3/2$ shadow $\Theta_\chi$.
+The half-lattice projector $P_\chi$ still has a modular defect.
+
+For the nontrivial character of conductor 3, raising its modulus to 9 leaves
+the coefficients unchanged. Raising it to 6 deletes the even terms. Raising
+it further to 12 deletes nothing more.
+
+| Modulus $f$ | Conductor $c$ | Period $q$ | Least level | Bound $4f^2$ |
+|---:|---:|---:|---:|---:|
+| 3 | 3 | 3 | 36 | 36 |
+| 9 | 3 | 3 | 36 | 324 |
+| 6 | 3 | 6 | 144 | 144 |
+| 12 | 3 | 6 | 144 | 576 |
+
+**Proof.** The conductor determines the values on units. The primes dividing
+$f$ determine where the character vanishes, so the entire sequence is a
+character modulo $q$. Conversely, if $d$ is a period, so is $\gcd(d,f)$.
+Triviality on units congruent to one modulo this gcd forces it to be a
+multiple of $c$. If a prime dividing $f$ were missing from the gcd, the
+Chinese remainder theorem would give an integer congruent to one modulo
+the gcd and zero modulo that prime. This would force $\chi$ to take both
+values 1 and 0 there. Hence $q\mid d$. Applying the existing theta
+transformation at modulus $q$ proves sufficiency.
+
+For necessity write $N=4m$, as usual for the theta multiplier. Test the
+law on the matrices $U_t=\left(\begin{smallmatrix}1&0\\t&1\end{smallmatrix}\right)$
+with $N\mid t$. Every Nebentypus takes the value one there. At $t=4qk$,
+after removing the weight factor, the Jacobi transformation multiplies
+each finite Fourier coefficient $\widehat\chi(r)$ by $e^{-2\pi i k r^2/q}$.
+The phase is even in $r$, so the transformed sequence is still odd.
+An odd sequence is determined by its theta series, since the coefficient
+at $n^2$ is $2n\chi(n)$ for $n>0$. Thus $q\mid kr^2$ throughout the Fourier
+support. If $q\nmid k$, any prime $p\mid q/\gcd(q,k)$ divides every such
+$r$, and Fourier inversion gives the impossible period $q/p$.
+Consequently $q\mid k$. Testing $U_{4qm}$ gives $q\mid m$, then testing
+$U_{4m}$ gives $q\mid m/q$. This proves $4q^2\mid N$.
+
+The Lean proof was developed with ChatGPT and Codex.
+
+- [CharacterModulus.lean](CharacterModulus.lean) proves `character_period_iff` and the Fourier support criterion.
+- [ThetaLaw.lean](ThetaLaw.lean) computes the phase in `thetaPoint_smul_phase`.
+- [ThetaUniqueness.lean](ThetaUniqueness.lean) proves `unaryTheta_zero_iff` by isolating the first nonzero term.
+- [MinimalThetaLevel.lean](MinimalThetaLevel.lean) proves `minimal_theta_level`, the stronger
+  divisibility criterion `hasThetaLevel_iff` for equation (15), and `hasThetaCubeLevel_iff`
+  for the cubic theta ratio in (14), with Nebentypus $\chi\chi_4$.
+
+These predicates test the transformation law at positive levels divisible
+by four. The holomorphy and cusp conditions on this fixed function are
+independent of the choice of level. The proof of decay at every rational
+cusp in the [paper, Section 11.1](https://github.com/johnzfitch/ramanujans-completion-machine/blob/8ffc4d065f4e028c5ade840a7b1e41641f7360ab/ramanujans-completion-machine.tex)
+is separate from this Lean calculation.
+
+## Verification
+
 From the `lean/` directory, build the library and inspect the axioms of the main declarations.
 
 ```sh
@@ -75,6 +140,12 @@ open CompletionMachine
 #print axioms halfProj_match_jets
 #print axioms belowPeriod_deriv
 #print axioms normOp_profile
+#print axioms character_period_iff
+#print axioms thetaLevel_dvd_of_gammaOne
+#print axioms hasThetaLevel_iff
+#print axioms hasThetaCubeLevel_iff
+#print axioms minimal_theta_level
+#print axioms thetaLevel_of_primitive
 LEAN
 ```
 
