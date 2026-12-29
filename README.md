@@ -13,7 +13,7 @@ Machine-checked proofs in Lean 4.35.0 with Mathlib v4.35.0, for results of my pa
 - `README.md` lists the numbered results of the paper with their Lean names, says where the formal statement differs from the paper, and what is not formalized;
 - `CORRESPONDENCE.md` prints the Lean statements next to the paper's statements.
 
-Each paper is in its own repository. Some of these repositories are not public yet, and until then the links to them do not work.
+Each paper is in its own repository. All of them are public except `rotation-separation`, which follows later; until then the links to it do not work.
 
 ## Building
 
