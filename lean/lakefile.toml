@@ -1,0 +1,164 @@
+name = "Papers"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = [
+  "MayerWobble", "RotationDilationShear", "ReadingTheResidual", "RotationsNotOrientation",
+  "EntropyStratified", "Eliminability", "GroundState", "RecencyOperator", "EichlerKernel",
+  "NAKFractions", "AstroidTower", "EiconalAlgebra", "RotationSeparation", "ShadowTokens",
+  "ScopedMemory", "MeasureDeformation", "Substrate", "HouseholderSeam", "GindikinRank",
+  "WeightFourDatum", "ContextShadow", "RecencyTransport", "CommunicationTransport",
+  "CompletionMachine", "MockEnding", "ThreeModels", "F4Rigidity", "JackFunctions",
+  "ClassicalFoundations", "AlbertCarrier", "HarmonicCompletion", "Albert27", "GibbsChart",
+  "AlbertModules", "BareCubic", "KernelCertificates", "TwoApparatuses", "AtlasMapping",
+  "AlbertPairChannels", "TripleCoincidence", "ScalarResidue", "ShadowLine",
+  "AlbertEdgeTransport",
+  "VolumeGap", "LimitCircle",
+]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false # that rule asks for Mathlib's own copyright header
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "MayerWobble"
+
+[[lean_lib]]
+name = "RotationDilationShear"
+
+[[lean_lib]]
+name = "ReadingTheResidual"
+
+[[lean_lib]]
+name = "RotationsNotOrientation"
+
+[[lean_lib]]
+name = "EntropyStratified"
+
+[[lean_lib]]
+name = "Eliminability"
+
+[[lean_lib]]
+name = "GroundState"
+
+[[lean_lib]]
+name = "RecencyOperator"
+
+[[lean_lib]]
+name = "EichlerKernel"
+
+[[lean_lib]]
+name = "NAKFractions"
+
+[[lean_lib]]
+name = "AstroidTower"
+
+[[lean_lib]]
+name = "EiconalAlgebra"
+
+[[lean_lib]]
+name = "RotationSeparation"
+
+[[lean_lib]]
+name = "ShadowTokens"
+
+[[lean_lib]]
+name = "ScopedMemory"
+
+[[lean_lib]]
+name = "MeasureDeformation"
+
+[[lean_lib]]
+name = "Substrate"
+
+[[lean_lib]]
+name = "HouseholderSeam"
+
+[[lean_lib]]
+name = "GindikinRank"
+
+[[lean_lib]]
+name = "WeightFourDatum"
+
+[[lean_lib]]
+name = "ContextShadow"
+
+[[lean_lib]]
+name = "RecencyTransport"
+
+[[lean_lib]]
+name = "CommunicationTransport"
+
+[[lean_lib]]
+name = "CompletionMachine"
+
+[[lean_lib]]
+name = "MockEnding"
+
+[[lean_lib]]
+name = "ThreeModels"
+
+[[lean_lib]]
+name = "F4Rigidity"
+
+[[lean_lib]]
+name = "JackFunctions"
+
+[[lean_lib]]
+name = "ClassicalFoundations"
+
+[[lean_lib]]
+name = "AlbertCarrier"
+
+[[lean_lib]]
+name = "HarmonicCompletion"
+
+[[lean_lib]]
+name = "Albert27"
+
+[[lean_lib]]
+name = "GibbsChart"
+
+[[lean_lib]]
+name = "AlbertModules"
+
+[[lean_lib]]
+name = "BareCubic"
+
+[[lean_lib]]
+name = "KernelCertificates"
+
+[[lean_lib]]
+name = "TwoApparatuses"
+
+[[lean_lib]]
+name = "AtlasMapping"
+
+[[lean_lib]]
+name = "AlbertPairChannels"
+
+[[lean_lib]]
+name = "TripleCoincidence"
+
+[[lean_lib]]
+name = "ScalarResidue"
+
+[[lean_lib]]
+name = "ShadowLine"
+
+[[lean_lib]]
+name = "AlbertEdgeTransport"
+
+[[lean_lib]]
+name = "VolumeGap"
+
+[[lean_lib]]
+name = "LimitCircle"
+

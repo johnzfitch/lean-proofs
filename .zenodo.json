@@ -1,0 +1,27 @@
+{
+  "title": "Lean proofs for my papers: machine-checked proofs in Lean 4 with Mathlib",
+  "upload_type": "software",
+  "description": "<p>Machine-checked proofs in Lean 4.35.0 with Mathlib v4.35.0, for results of the author's papers in mathematics, machine learning and mathematical physics. There are 45 libraries. For each one, <code>README.md</code> lists the numbered results of the paper with their Lean names, and says where the formal statement differs from the paper and what is not formalized; <code>CORRESPONDENCE.md</code> prints the Lean statements next to the paper's statements.</p><p>Every theorem depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>, the standard axioms of Lean and Mathlib. The Lean files are MIT-licensed and the documents CC BY 4.0, as stated in the LICENSE file.</p>",
+  "creators": [
+    {
+      "name": "Fitch, John Zachary",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0007-7953-1531"
+    }
+  ],
+  "version": "v1.0.0",
+  "publication_date": "2026-12-28",
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal proof",
+    "Jordan algebra",
+    "Albert algebra",
+    "mock modular forms",
+    "loop quantum gravity",
+    "total positivity"
+  ],
+  "language": "eng"
+}
