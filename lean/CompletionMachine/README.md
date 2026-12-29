@@ -30,6 +30,168 @@ For Section 16 the library uses [`EichlerKernel`](../EichlerKernel/README.md) (t
 an interval), and [`GroundState`](../GroundState/README.md) (weighted averages). `CORRESPONDENCE.md` prints the Lean
 statements next to the paper's statements.
 
+## Further deductions
+
+These three results were developed and formalized with ChatGPT and Codex as follow-ups to the paper.
+They use an odd Dirichlet character modulo a positive integer $f$. Primitivity is unnecessary.
+Write $P=P_χ$ and $D_g=P|g-P$. The original Lean declarations take
+$N=4f^2$. Applying them to `reducedChar χ` gives the exact level in the
+paper, since this preserves the sequence on all integers.
+
+1. **Augmentation on $Γ_1(N)$.** [Augmentation.lean](Augmentation.lean) uses distinct translates
+   as a basis (`gammaOneCoordinates`). Apply `augmentation_nonsplit` to `gammaOne_independent χ hodd`
+   and `gammaOne_infinite χ hodd`. Summing coefficients gives an equivariant surjection onto $ℂ$
+   with kernel the algebraic defect span $M$. There is no invariant lift of one.
+   `halfProj_notMem_gammaOne_defects` gives $P ∉ M$, and `halfProj_gammaOne_obstruction` gives
+   $[D] ≠ 0$ in the repository's $H^1(Γ_1(N),M)$.
+2. **Compact-open density.** For $g=\left(\begin{smallmatrix}1&0\\-N&1\end{smallmatrix}\right)$
+   and translation $T$, `halfProj_tail_density` in [DefectDensity.lean](DefectDensity.lean)
+   approximates any function holomorphic on the upper half-plane uniformly on any compact subset
+   by a finite linear combination of $D_{gT^{-n}}$ with $n ≥ m$, for any $m$.
+   [ProfileMoment.lean](ProfileMoment.lean) rules out a vanishing first moment, so the argument
+   also covers a vanishing zeroth moment. [FiniteJets.lean](FiniteJets.lean) proves
+   `halfProj_match_jets`. A single such combination matches a given holomorphic target exactly
+   at any finite list of points and derivative orders. The combination can depend on the list.
+3. **Period and recency.** For $g ∈ Γ_0(N)$ with $c ≠ 0$, take $r=-d/c$.
+   [PeriodProfile.lean](PeriodProfile.lean) defines $F_r(t)=Θ_χ(r+it)$ and the period
+   $E_r(y)=C I_g(r-iy)$. In [PeriodRecency.lean](PeriodRecency.lean), `belowPeriod_deriv`
+   identifies $-2\sqrt{2y} E_r'(y)$ with the normalized kernel integral at every $y>0$.
+   `normOp_profile` identifies the same function almost everywhere with the bounded operator
+   of Theorem 16.8 at $k=3/2$ applied to $F_r$ in Petersson $L^2$.
+
+## Exact level of the unary theta series
+
+Let $\chi$ be odd modulo $f>0$, with conductor $c$. Put
+
+$$
+q=\operatorname{lcm}\left(c,\prod_{p\mid f}p\right),
+\qquad \Theta_\chi(z)=\sum_{n\in\mathbb Z} n\chi(n)e^{2\pi i n^2z}.
+$$
+
+The **least level is $4q^2$**. In fact, the admissible levels are exactly its
+positive multiples, even when the Dirichlet character in the transformation
+law is allowed to vary. This concerns the weight $3/2$ shadow $\Theta_\chi$.
+The half-lattice projector $P_\chi$ still has a modular defect.
+
+For the nontrivial character of conductor 3, raising its modulus to 9 leaves
+the coefficients unchanged. Raising it to 6 deletes the even terms. Raising
+it further to 12 deletes nothing more.
+
+| Modulus $f$ | Conductor $c$ | Period $q$ | Least level | Bound $4f^2$ |
+|---:|---:|---:|---:|---:|
+| 3 | 3 | 3 | 36 | 36 |
+| 9 | 3 | 3 | 36 | 324 |
+| 6 | 3 | 6 | 144 | 144 |
+| 12 | 3 | 6 | 144 | 576 |
+
+**Proof.** The conductor determines the values on units. The primes dividing
+$f$ determine where the character vanishes, so the entire sequence is a
+character modulo $q$. Conversely, if $d$ is a period, so is $\gcd(d,f)$.
+Triviality on units congruent to one modulo this gcd forces it to be a
+multiple of $c$. If a prime dividing $f$ were missing from the gcd, the
+Chinese remainder theorem would give an integer congruent to one modulo
+the gcd and zero modulo that prime. This would force $\chi$ to take both
+values 1 and 0 there. Hence $q\mid d$. Applying the existing theta
+transformation at modulus $q$ proves sufficiency.
+
+For necessity write $N=4m$, as usual for the theta multiplier. Test the
+law on the matrices $U_t=\left(\begin{smallmatrix}1&0\\t&1\end{smallmatrix}\right)$
+with $N\mid t$. Every Nebentypus takes the value one there. At $t=4qk$,
+after removing the weight factor, the Jacobi transformation multiplies
+each finite Fourier coefficient $\widehat\chi(r)$ by $e^{-2\pi i k r^2/q}$.
+The phase is even in $r$, so the transformed sequence is still odd.
+An odd sequence is determined by its theta series, since the coefficient
+at $n^2$ is $2n\chi(n)$ for $n>0$. Thus $q\mid kr^2$ throughout the Fourier
+support. If $q\nmid k$, any prime $p\mid q/\gcd(q,k)$ divides every such
+$r$, and Fourier inversion gives the impossible period $q/p$.
+Consequently $q\mid k$. Testing $U_{4qm}$ gives $q\mid m$, then testing
+$U_{4m}$ gives $q\mid m/q$. This proves $4q^2\mid N$.
+
+The Lean proof was developed with ChatGPT and Codex.
+
+- [CharacterModulus.lean](CharacterModulus.lean) proves `character_period_iff` and the Fourier support criterion.
+- [ThetaLaw.lean](ThetaLaw.lean) computes the phase in `thetaPoint_smul_phase`.
+- [ThetaUniqueness.lean](ThetaUniqueness.lean) proves `unaryTheta_zero_iff` by isolating the first nonzero term.
+- [MinimalThetaLevel.lean](MinimalThetaLevel.lean) proves `minimal_theta_level`, the stronger
+  divisibility criterion `hasThetaLevel_iff` for equation (15), and `hasThetaCubeLevel_iff`
+  for the cubic theta ratio in (14), with Nebentypus $\chi\chi_4$.
+
+These predicates test the transformation law at positive levels divisible
+by four. The holomorphy and cusp conditions on this fixed function are
+independent of the choice of level.
+
+## Exponential decay at all cusps
+
+[RationalCusp.lean](RationalCusp.lean) proves the estimate in Section 11.1.
+The proof uses Mathlib's Jacobi derivative transformation and absolute
+shifted Gaussian bound. Codex formalized the argument and the following
+strengthening.
+
+For any periodic complex sequence $A$ on the integers and rational $x$,
+write $Y=\operatorname{Im}(-1/(2(z-x)))$. As $Y$ tends to infinity,
+`unaryTheta_height_decay` gives, for some $p>0$,
+
+$$
+|\Theta_A(z)|=O\left(|z-x|^{-3/2}e^{-pY}\right).
+$$
+
+In any fixed sector this gives the bound with $e^{-\delta/|z-x|}$
+for some $\delta>0$ (`unaryTheta_rational_decay`). For Dirichlet characters,
+`dirichletTheta_rational_decay` and `unaryTheta_rational_cusp` give the bound
+and the zero limit. Neither requires oddness.
+
+For odd $\chi$, `unaryTheta_slash_decay` covers **every** integral matrix
+$g$ of determinant one, including those fixing infinity. For some $\delta>0$,
+uniformly in $\operatorname{Re} w$ as $\operatorname{Im} w$ tends to infinity,
+
+$$
+\frac{|\Theta_\chi(gw)|}{|cw+d|^{3/2}} =
+O\left(e^{-\delta\operatorname{Im}w}\right).
+$$
+
+This is an estimate of the norm, so it is independent of the branch of
+the weight factor. The earlier `unaryTheta_cusp` is still available for
+the orbit of infinity under the transformation group.
+
+## Verification
+
+From the `lean/` directory, build the library and inspect the axioms of the main declarations.
+
+```sh
+lake build CompletionMachine
+lake env lean --stdin <<'LEAN'
+import CompletionMachine
+open CompletionMachine
+#print axioms augmentation_exact
+#print axioms orbit_fixed_zero
+#print axioms augmentation_nonsplit
+#print axioms gammaOneCoordinates
+#print axioms halfProj_notMem_gammaOne_defects
+#print axioms halfProj_gammaOne_obstruction
+#print axioms halfProj_tail_density
+#print axioms halfProj_defect_density
+#print axioms halfProj_match_jets
+#print axioms belowPeriod_deriv
+#print axioms normOp_profile
+#print axioms character_period_iff
+#print axioms thetaLevel_dvd_of_gammaOne
+#print axioms hasThetaLevel_iff
+#print axioms hasThetaCubeLevel_iff
+#print axioms minimal_theta_level
+#print axioms thetaLevel_of_primitive
+#print axioms hasSum_shiftedTheta
+#print axioms norm_shiftedTheta_le
+#print axioms cuspHeight_eq
+#print axioms thetaMode_decay
+#print axioms unaryTheta_periodic_decay
+#print axioms unaryTheta_height_decay
+#print axioms unaryTheta_rational_decay
+#print axioms dirichletTheta_rational_decay
+#print axioms unaryTheta_rational_cusp
+#print axioms unaryTheta_slash_decay
+LEAN
+```
+
 ## Statements
 
 The numbers are those of the PDF.
@@ -94,6 +256,7 @@ The numbers are those of the PDF.
 | Remark 9.4; Section 10: Principle 10.1, Remarks 10.3 and 10.4 | not formalized | |
 | **Lemma 11.1**, the half-lattice projector as an Eichler integral | `halfLattice_eq_eichler`, `dirichlet_halfLattice_eq_eichler` | `HalfLattice.lean` |
 | Section 11, equations (14) and (15), the law of `Θ_χ` | `unaryTheta_smul_cube`, `theta_quotient_sq`, `unaryTheta_smul` | `ThetaLaw.lean` |
+| Section 11.1, decay in sectors and in all cusp coordinates | `unaryTheta_height_decay`, `dirichletTheta_rational_decay`, `unaryTheta_rational_cusp`, `unaryTheta_slash_decay` | [RationalCusp.lean](RationalCusp.lean) |
 | Section 11, properties (a) to (d) of `J_χ` | `jChi_cocycle`, `jChi_sq`, `jChi_eq_nu`, `norm_nuChi`, `slash_negG`, `jChi_neg_one`, `defect_neg_one`, `jChi_of_lowerRight_eq_one` | `ThetaFactor.lean` |
 | Section 11, `I_γ`, equation (17), and its holomorphy | `periodInt`, `differentiableOn_periodInt`, `analyticAt_periodInt`, `periodInt_real` | `EichlerDefect.lean`, `QuantumModular.lean` |
 | **Lemma 11.2**, Eichler defect, equations (18) and (19) | `eichler_defect`, `defect_halfProj_pos`, `defect_halfProj_neg`, `slash_halfProj_translation`, `slash_halfProj_neg_translation` | `EichlerDefect.lean` |

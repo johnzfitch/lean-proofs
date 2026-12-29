@@ -210,17 +210,17 @@ lemma Gamma0_four_of_level {f : ℕ} {g : SL(2, ℤ)} (hg : g ∈ Gamma0 (4 * f 
   rw [Gamma0_mem, ZMod.intCast_zmod_eq_zero_iff_dvd _ 4, hc]
   exact ⟨f ^ 2 * c, by push_cast; ring⟩
 
-/-- For `γ = (a b; c d) ∈ Γ₀(4f²)` the values at the points `r/f` are permuted by `r ↦ dr`:
-`ϑ'(r/f, 2γz) = (θ(γz)/θ(z)) (cz+d) ϑ'(dr/f, 2z)`. -/
-theorem thetaPoint_smul {f : ℕ} (hf : 0 < f) {g : SL(2, ℤ)} (hg : g ∈ Gamma0 (4 * f ^ 2)) (r : ℤ)
-    (z : UpperHalfPlane) :
+/-- At level `4f` the torsion derivative acquires a quadratic phase.
+This phase detects the obstruction to lowering the level of the unary theta series. -/
+theorem thetaPoint_smul_phase {f : ℕ} [NeZero f] {g : SL(2, ℤ)} (hg : g ∈ Gamma0 4)
+    (c r : ℤ) (hc : g.1 1 0 = 4 * f * c) (z : UpperHalfPlane) :
     thetaPoint f r (g • z : UpperHalfPlane) =
       jacobiTheta (2 * (g • z : UpperHalfPlane)) / jacobiTheta (2 * z) * cocyc g z *
-        thetaPoint f (g.1 1 1 * r) z := by
+        thetaPoint f (g.1 1 1 * r) z *
+        ZMod.stdAddChar ((-(g.1 1 1 * c * r ^ 2) : ℤ) : ZMod f) := by
+  have hf := NeZero.pos f
   have hf0 : (f : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hf.ne'
-  obtain ⟨c, hc⟩ : ((4 * f ^ 2 : ℕ) : ℤ) ∣ g.1 1 0 :=
-    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 (Gamma0_mem.1 hg)
-  obtain ⟨j, -, hj⟩ := thetaLaw g (Gamma0_four_of_level hg) z
+  obtain ⟨j, -, hj⟩ := thetaLaw g hg z
   have h2z : 0 < (2 * (z : ℂ)).im := by
     have := z.im_pos; simpa using this
   have h2g : 0 < (2 * ((g • z : UpperHalfPlane) : ℂ)).im := by
@@ -250,14 +250,15 @@ theorem thetaPoint_smul {f : ℕ} (hf : 0 < f) {g : SL(2, ℤ)} (hg : g ∈ Gamm
   rw [h5] at h1
   have h6 := h1.unique h4
   -- `(cz+d) r/f = dr/f + k (2z)`
-  set k : ℤ := 2 * f * c * r with hk
-  have hcC : (g.1 1 0 : ℂ) = 4 * f ^ 2 * c := by rw [hc]; push_cast; ring
+  set k : ℤ := 2 * c * r with hk
+  have hcC : (g.1 1 0 : ℂ) = 4 * f * c := by rw [hc]; push_cast; ring
   have e1 : m * (r / f : ℂ) = ((g.1 1 1 * r : ℤ) : ℂ) / f + k * (2 * z) := by
     rw [hm, cocyc, hcC, hk]; push_cast; field_simp; ring
   have e2 : cexp (Real.pi * I * (g.1 1 0 * m * (r / f : ℂ) ^ 2 / 2)) *
-      cexp (-(Real.pi * I * (k ^ 2 * (2 * z) + 2 * k * (((g.1 1 1 * r : ℤ) : ℂ) / f)))) = 1 := by
-    rw [← Complex.exp_add, Complex.exp_eq_one_iff]
-    refine ⟨-(g.1 1 1 * c * r ^ 2), ?_⟩
+      cexp (-(Real.pi * I * (k ^ 2 * (2 * z) + 2 * k * (((g.1 1 1 * r : ℤ) : ℂ) / f)))) =
+        ZMod.stdAddChar ((-(g.1 1 1 * c * r ^ 2) : ℤ) : ZMod f) := by
+    rw [← Complex.exp_add, ZMod.stdAddChar_coe]
+    congr 1
     rw [hm, cocyc, hcC, hk]; push_cast; field_simp; ring
   rw [thetaPoint, thetaPoint, h6, e1, jacobiTheta₂_add_int_mul, jacobiTheta₂'_add_int_mul _ h2z]
   have e3 : (g.1 1 0 : ℂ) * (r / f) = 2 * k := by rw [hcC, hk]; push_cast; field_simp; ring
@@ -266,9 +267,22 @@ theorem thetaPoint_smul {f : ℕ} (hf : 0 < f) {g : SL(2, ℤ)} (hg : g ∈ Gamm
       cexp (Real.pi * I * (g.1 1 0 * m * (r / f : ℂ) ^ 2 / 2)) *
       cexp (-(Real.pi * I * (k ^ 2 * (2 * z) + 2 * k * (((g.1 1 1 * r : ℤ) : ℂ) / f))))) * e3
 
+/-- For `γ = (a b; c d) ∈ Γ₀(4f²)` the values at the points `r/f` are permuted by `r ↦ dr`:
+`ϑ'(r/f, 2γz) = (θ(γz)/θ(z)) (cz+d) ϑ'(dr/f, 2z)`. -/
+theorem thetaPoint_smul {f : ℕ} (hf : 0 < f) {g : SL(2, ℤ)} (hg : g ∈ Gamma0 (4 * f ^ 2)) (r : ℤ)
+    (z : UpperHalfPlane) :
+    thetaPoint f r (g • z : UpperHalfPlane) =
+      jacobiTheta (2 * (g • z : UpperHalfPlane)) / jacobiTheta (2 * z) * cocyc g z *
+        thetaPoint f (g.1 1 1 * r) z := by
+  let : NeZero f := ⟨hf.ne'⟩
+  obtain ⟨c, hc⟩ : ((4 * f ^ 2 : ℕ) : ℤ) ∣ g.1 1 0 :=
+    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 (Gamma0_mem.1 hg)
+  rw [thetaPoint_smul_phase (Gamma0_four_of_level hg) (f * c) r (by rw [hc]; push_cast; ring)]
+  simp
+
 /-! ### The unary theta series -/
 
-lemma unaryTheta_eq_sum {f : ℕ} [NeZero f] (χ : DirichletCharacter ℂ f) {z : ℂ} (hz : 0 < z.im) :
+lemma unaryTheta_dft {f : ℕ} [NeZero f] (χ : ZMod f → ℂ) {z : ℂ} (hz : 0 < z.im) :
     2 * Real.pi * I * unaryTheta (fun n => χ n) z =
       ∑ a : ZMod f, (f : ℂ)⁻¹ * ZMod.dft χ a * thetaPoint f a.val z := by
   have h2z : 0 < (2 * z).im := by simpa using hz
@@ -295,6 +309,11 @@ lemma unaryTheta_eq_sum {f : ℕ} [NeZero f] (χ : DirichletCharacter ℂ f) {z 
   rw [jacobiTheta₂'_term, jacobiTheta₂_term, Complex.exp_add, qSq,
     show Real.pi * I * (n : ℂ) ^ 2 * (2 * z) = 2 * Real.pi * I * (n : ℂ) ^ 2 * z by ring]
   ring
+
+lemma unaryTheta_eq_sum {f : ℕ} [NeZero f] (χ : DirichletCharacter ℂ f) {z : ℂ} (hz : 0 < z.im) :
+    2 * Real.pi * I * unaryTheta (fun n => χ n) z =
+      ∑ a : ZMod f, (f : ℂ)⁻¹ * ZMod.dft χ a * thetaPoint f a.val z :=
+  unaryTheta_dft χ hz
 
 lemma thetaPoint_congr {f : ℕ} (hf : 0 < f) {a b : ℤ} (h : (a : ZMod f) = b) (z : ℂ) :
     thetaPoint f a z = thetaPoint f b z := by

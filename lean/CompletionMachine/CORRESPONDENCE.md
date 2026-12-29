@@ -1812,6 +1812,49 @@ theorem unaryTheta_cusp (hodd : χ.Odd) (g : Gamma0 (4 * f ^ 2)) (hc : g.1.1 1 0
     Tendsto (unaryTheta fun n => χ n) (𝓝[sectorNear M (cuspPt g.1)] (cuspPt g.1 : ℂ)) (𝓝 0)
 ```
 
+## Section 11.1, exponential decay at every rational cusp
+
+For $x$ rational the finite Fourier expansion of the rational twist gives
+a bound in terms of the inverted height. This yields the sector estimate
+and zero limit at $x$. After the weight-$3/2$ change of coordinates by
+any integral matrix of determinant one, the norm decays exponentially
+and uniformly in the real part.
+
+```lean
+-- RationalCusp.lean
+noncomputable def cuspHeight (x : ℝ) (z : ℂ) : ℝ := (-1 / (2 * (z - x))).im
+
+noncomputable def heightBound (x δ : ℝ) (z : ℂ) : ℝ :=
+  (‖z - x‖⁻¹) ^ (3 / 2 : ℝ) * Real.exp (-δ * |cuspHeight x z|)
+
+noncomputable def cuspBound (x δ : ℝ) (z : ℂ) : ℝ :=
+  (‖z - x‖⁻¹) ^ (3 / 2 : ℝ) * Real.exp (-δ * ‖z - x‖⁻¹)
+
+theorem unaryTheta_height_decay {f : ℕ} [NeZero f] {A : ℤ → ℂ}
+    (hA : Function.Periodic A (f : ℤ)) (x : ℚ) :
+    ∃ δ : ℝ, 0 < δ ∧ unaryTheta A =O[comap (cuspHeight x) atTop] heightBound x δ
+
+theorem unaryTheta_rational_decay {f : ℕ} [NeZero f] {A : ℤ → ℂ}
+    (hA : Function.Periodic A (f : ℤ)) (x : ℚ) (M : ℝ) :
+    ∃ δ : ℝ, 0 < δ ∧ unaryTheta A =O[𝓝[sectorNear M x] ((x : ℝ) : ℂ)] cuspBound x δ
+
+theorem dirichletTheta_rational_decay {f : ℕ} [NeZero f]
+    (χ : DirichletCharacter ℂ f) (x : ℚ) (M : ℝ) :
+    ∃ δ : ℝ, 0 < δ ∧ (unaryTheta fun n => χ n)
+      =O[𝓝[sectorNear M x] ((x : ℝ) : ℂ)] cuspBound x δ
+
+theorem unaryTheta_rational_cusp {f : ℕ} [NeZero f]
+    (χ : DirichletCharacter ℂ f) (x : ℚ) (M : ℝ) :
+    Tendsto (unaryTheta fun n => χ n) (𝓝[sectorNear M x] ((x : ℝ) : ℂ)) (𝓝 0)
+
+theorem unaryTheta_slash_decay {f : ℕ} [NeZero f] (χ : DirichletCharacter ℂ f)
+    (ho : χ.Odd) (g : SL(2, ℤ)) :
+    ∃ δ : ℝ, 0 < δ ∧
+      (fun z : UpperHalfPlane => ‖unaryTheta (fun n => χ n) (g • z : UpperHalfPlane)‖ /
+        ‖cocyc g z‖ ^ (3 / 2 : ℝ)) =O[UpperHalfPlane.atImInfty]
+          fun z => Real.exp (-δ * z.im)
+```
+
 ## Lemma 11.2 (Eichler defect of the half-lattice projector), equations (17) to (19)
 
 Let `γ ∈ Γ₀(4f²)` with `c ≠ 0` and `Re(cτ+d) ≠ 0`. Then `(P_χ|γ)(τ) = ε (P_χ(τ) - C I_γ(τ))` with `ε = sgn Re(cτ+d)`, `C = i^{-1/2}/√2` and `I_γ(τ) = ∫_{ℓ_γ} Θ_χ(z)[z-τ]^{-1/2} dz` over the vertical ray from `-d/c`, on the branch `-π/2 < arg(z-τ) < 3π/2`. For `Re(cτ+d) > 0` the defect is `-C I_γ(τ)`, for `Re(cτ+d) < 0` it is `-2P_χ(τ) + C I_γ(τ)`. For `c = 0`, `P_χ|γ = ±P_χ`.
