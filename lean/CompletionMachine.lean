@@ -56,3 +56,4 @@ import CompletionMachine.FiniteJets
 import CompletionMachine.CharacterModulus
 import CompletionMachine.ThetaUniqueness
 import CompletionMachine.MinimalThetaLevel
+import CompletionMachine.RationalCusp

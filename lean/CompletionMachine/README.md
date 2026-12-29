@@ -34,7 +34,9 @@ statements next to the paper's statements.
 
 These three results were developed and formalized with ChatGPT and Codex as follow-ups to the paper.
 They use an odd Dirichlet character modulo a positive integer $f$. Primitivity is unnecessary.
-Write $N=4f^2$, $P=P_χ$ and $D_g=P|g-P$.
+Write $P=P_χ$ and $D_g=P|g-P$. The original Lean declarations take
+$N=4f^2$. Applying them to `reducedChar χ` gives the exact level in the
+paper, since this preserves the sequence on all integers.
 
 1. **Augmentation on $Γ_1(N)$.** [Augmentation.lean](Augmentation.lean) uses distinct translates
    as a basis (`gammaOneCoordinates`). Apply `augmentation_nonsplit` to `gammaOne_independent χ hodd`
@@ -116,9 +118,40 @@ The Lean proof was developed with ChatGPT and Codex.
 
 These predicates test the transformation law at positive levels divisible
 by four. The holomorphy and cusp conditions on this fixed function are
-independent of the choice of level. The proof of decay at every rational
-cusp in the [paper, Section 11.1](https://github.com/johnzfitch/ramanujans-completion-machine/blob/8ffc4d065f4e028c5ade840a7b1e41641f7360ab/ramanujans-completion-machine.tex)
-is separate from this Lean calculation.
+independent of the choice of level.
+
+## Exponential decay at all cusps
+
+[RationalCusp.lean](RationalCusp.lean) proves the estimate in Section 11.1.
+The proof uses Mathlib's Jacobi derivative transformation and absolute
+shifted Gaussian bound. Codex formalized the argument and the following
+strengthening.
+
+For any periodic complex sequence $A$ on the integers and rational $x$,
+write $Y=\operatorname{Im}(-1/(2(z-x)))$. As $Y$ tends to infinity,
+`unaryTheta_height_decay` gives, for some $p>0$,
+
+$$
+|\Theta_A(z)|=O\left(|z-x|^{-3/2}e^{-pY}\right).
+$$
+
+In any fixed sector this gives the bound with $e^{-\delta/|z-x|}$
+for some $\delta>0$ (`unaryTheta_rational_decay`). For Dirichlet characters,
+`dirichletTheta_rational_decay` and `unaryTheta_rational_cusp` give the bound
+and the zero limit. Neither requires oddness.
+
+For odd $\chi$, `unaryTheta_slash_decay` covers **every** integral matrix
+$g$ of determinant one, including those fixing infinity. For some $\delta>0$,
+uniformly in $\operatorname{Re} w$ as $\operatorname{Im} w$ tends to infinity,
+
+$$
+\frac{|\Theta_\chi(gw)|}{|cw+d|^{3/2}} =
+O\left(e^{-\delta\operatorname{Im}w}\right).
+$$
+
+This is an estimate of the norm, so it is independent of the branch of
+the weight factor. The earlier `unaryTheta_cusp` is still available for
+the orbit of infinity under the transformation group.
 
 ## Verification
 
@@ -146,6 +179,16 @@ open CompletionMachine
 #print axioms hasThetaCubeLevel_iff
 #print axioms minimal_theta_level
 #print axioms thetaLevel_of_primitive
+#print axioms hasSum_shiftedTheta
+#print axioms norm_shiftedTheta_le
+#print axioms cuspHeight_eq
+#print axioms thetaMode_decay
+#print axioms unaryTheta_periodic_decay
+#print axioms unaryTheta_height_decay
+#print axioms unaryTheta_rational_decay
+#print axioms dirichletTheta_rational_decay
+#print axioms unaryTheta_rational_cusp
+#print axioms unaryTheta_slash_decay
 LEAN
 ```
 
@@ -213,6 +256,7 @@ The numbers are those of the PDF.
 | Remark 9.4; Section 10: Principle 10.1, Remarks 10.3 and 10.4 | not formalized | |
 | **Lemma 11.1**, the half-lattice projector as an Eichler integral | `halfLattice_eq_eichler`, `dirichlet_halfLattice_eq_eichler` | `HalfLattice.lean` |
 | Section 11, equations (14) and (15), the law of `Θ_χ` | `unaryTheta_smul_cube`, `theta_quotient_sq`, `unaryTheta_smul` | `ThetaLaw.lean` |
+| Section 11.1, decay in sectors and in all cusp coordinates | `unaryTheta_height_decay`, `dirichletTheta_rational_decay`, `unaryTheta_rational_cusp`, `unaryTheta_slash_decay` | [RationalCusp.lean](RationalCusp.lean) |
 | Section 11, properties (a) to (d) of `J_χ` | `jChi_cocycle`, `jChi_sq`, `jChi_eq_nu`, `norm_nuChi`, `slash_negG`, `jChi_neg_one`, `defect_neg_one`, `jChi_of_lowerRight_eq_one` | `ThetaFactor.lean` |
 | Section 11, `I_γ`, equation (17), and its holomorphy | `periodInt`, `differentiableOn_periodInt`, `analyticAt_periodInt`, `periodInt_real` | `EichlerDefect.lean`, `QuantumModular.lean` |
 | **Lemma 11.2**, Eichler defect, equations (18) and (19) | `eichler_defect`, `defect_halfProj_pos`, `defect_halfProj_neg`, `slash_halfProj_translation`, `slash_halfProj_neg_translation` | `EichlerDefect.lean` |
