@@ -4,7 +4,7 @@ John Zachary Fitch (zack@internetuniverse.org) · ORCID [0009-0007-7953-1531](ht
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25740527.svg)](https://doi.org/10.5281/zenodo.25740527)
 
-**DOI:** [10.5281/zenodo.25740527](https://doi.org/10.5281/zenodo.25740527) (all versions; resolves to the latest). Release `v1.0.0` is archived as [10.5281/zenodo.25740528](https://doi.org/10.5281/zenodo.25740528).
+**DOI:** [10.5281/zenodo.25740527](https://doi.org/10.5281/zenodo.25740527) (all versions; resolves to the latest). Release `v1.1.0` is archived as [10.5281/zenodo.25775838](https://doi.org/10.5281/zenodo.25775838).
 
 Machine-checked proofs in Lean 4.35.0 with Mathlib v4.35.0, for results of my papers in mathematics, machine learning and mathematical physics. There are 45 libraries. Together they have 25,313 theorems, counting every lemma.
 
